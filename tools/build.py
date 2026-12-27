@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "3.0.0-alpha.6"
+VERSION = "1.0.0"
 DIST = ROOT / "dist"
 PLUGIN = DIST / "rda"
 ARCHIVE = ROOT / f"RDA-{VERSION}.zip"

@@ -1,12 +1,12 @@
-# RDA · Research & Discovery Advisor 3.0.0-alpha.6
+# RDA · Research & Discovery Advisor 1.0.0
 
 RDA 是面向数学研究、科研计算与学术写作的 Codex 插件。八个技能可以单独使用，也可以协作完成文献核查、猜想探索、数学证明、实验复现和论文审阅。
 
-**[下载 RDA v3.0.0-alpha.6 安装包](https://github.com/YallaLLa/RDA/releases/download/v3.0.0-alpha.6/RDA-3.0.0-alpha.6.zip)** · [对照评测](evals/report.md) · [原始方案](evals/plan.md)
+**[下载 RDA v1.0.0 安装包](https://github.com/YallaLLa/RDA/releases/download/v1.0.0/RDA-1.0.0.zip)** · [对照评测](evals/report.md) · [原始方案](evals/plan.md)
 
 ## 使用
 
-把 RDA-3.0.0-alpha.6.zip 解压至固定位置，保留 .agents 与 rda 两个同级目录。首次安装时在该目录运行下列命令，然后新开会话。
+把 RDA-1.0.0.zip 解压至固定位置，保留 .agents 与 rda 两个同级目录。首次安装时在该目录运行下列命令，然后新开会话。
 
 ```powershell
 codex plugin marketplace add .

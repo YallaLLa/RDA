@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rda",
-  "version": "3.0.0-alpha.6",
+  "version": "1.0.0",
   "description": "Research & Discovery Advisor | 数学科研、科研计算与学术论文"
 }
