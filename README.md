@@ -1,8 +1,6 @@
 # RDA · Research & Discovery Advisor 3.0.0-alpha.6
 
-数学研究、科研计算与学术写作插件。沿用 alpha.5 的八个入口。新版将独立判断写入每个入口，单独调用写作技能时也会检查结论是否超出材料。未引入额度模式。
-
-本仓库由 Software Development Advisor（SDA）更名而来。旧版单技能用户可访问 [SDA v2.2.0](https://github.com/YallaLLa/RDA/releases/tag/v2.2.0)。RDA 使用独立的插件入口，不会自动替换已安装的 SDA。
+RDA 是面向数学研究、科研计算与学术写作的 Codex 插件。八个技能可以单独使用，也可以协作完成文献核查、猜想探索、数学证明、实验复现和论文审阅。
 
 **[下载 RDA v3.0.0-alpha.6 安装包](https://github.com/YallaLLa/RDA/releases/download/v3.0.0-alpha.6/RDA-3.0.0-alpha.6.zip)** · [对照评测](evals/report.md) · [原始方案](evals/plan.md)
 
@@ -15,7 +13,7 @@ codex plugin marketplace add .
 codex plugin add rda@rda-local
 ```
 
-已经安装旧版时，先核对 rda-local 的来源与版本，保留旧包。避免把两版注册到同一个市场。`codex plugin remove rda@rda-local` 移除插件，市场仍保留。显式调用请写完整前缀，短名称在测试环境中没有注入技能正文。
+卸载时运行 `codex plugin remove rda@rda-local`，本地市场仍保留。显式调用请写完整前缀，短名称在测试环境中没有注入技能正文。
 
 |入口|可以直接尝试的任务|
 |---|---|
@@ -49,4 +47,4 @@ python -B tools/smoke.py
 python -B tools/package.py ../outputs
 ```
 
-smoke.py 需要 Codex CLI，在临时目录安装并用本机回环服务核对技能注入，不评估模型回答。评测材料见 evals/plan.md 和 evals/report.md。score.py 重算存档结果，不发起新的模型调用。旧版引擎样稿保留用于回归，与本轮对照分开。
+smoke.py 需要 Codex CLI，在临时目录安装并用本机回环服务核对技能注入，不评估模型回答。评测材料见 evals/plan.md 和 evals/report.md。score.py 重算存档结果，不发起新的模型调用。
