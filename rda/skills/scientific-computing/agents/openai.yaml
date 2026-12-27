@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 科研计算"
+  short_description: "实现可复现的科研计算，验证误差、统计口径与最终数据表"
+  default_prompt: "请使用 $rda:scientific-computing 复现算法并检验表中的数值能否支持主张。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 独立数学核验"
+  short_description: "以精确计算、符号展开或独立推导核查数学结论和证据范围"
+  default_prompt: "请使用 $rda:verify-mathematics 从定义复核关键推导并说明未覆盖的部分。"
+policy:
+  allow_implicit_invocation: true

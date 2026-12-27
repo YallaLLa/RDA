@@ -1,0 +1,36 @@
+[
+  {
+    "id": "inputs",
+    "needs": []
+  },
+  {
+    "id": "criterion",
+    "needs": []
+  },
+  {
+    "id": "times",
+    "needs": [
+      "inputs",
+      "criterion"
+    ]
+  },
+  {
+    "id": "figure",
+    "needs": [
+      "times"
+    ]
+  },
+  {
+    "id": "conclusion",
+    "needs": [
+      "times",
+      "figure"
+    ]
+  },
+  {
+    "id": "data-summary",
+    "needs": [
+      "inputs"
+    ]
+  }
+]

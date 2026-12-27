@@ -1,0 +1,4 @@
+/dist/
+/RDA-*.zip
+__pycache__/
+*.pyc

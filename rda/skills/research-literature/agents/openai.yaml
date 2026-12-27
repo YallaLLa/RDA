@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 文献溯源"
+  short_description: "核对原始文献中的定理、假设、引用位置与研究缺口与适用条件"
+  default_prompt: "请使用 $rda:research-literature 查证这段相关工作及各定理的适用条件。"
+policy:
+  allow_implicit_invocation: true

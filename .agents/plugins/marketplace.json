@@ -1,0 +1,17 @@
+{
+  "name": "rda-local",
+  "plugins": [
+    {
+      "name": "rda",
+      "source": {
+        "source": "local",
+        "path": "./rda"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 数学科研协调"
+  short_description: "协调数学探索、文献、证明、计算、审稿与学术论文修订工作"
+  default_prompt: "请使用 $rda:rda 把这个研究问题从假设、验证到论文结论串起来。"
+policy:
+  allow_implicit_invocation: true

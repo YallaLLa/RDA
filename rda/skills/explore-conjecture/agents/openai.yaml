@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 数学探索"
+  short_description: "形成竞争猜想并寻找有区分力的边界例、反例和研究路线"
+  default_prompt: "请使用 $rda:explore-conjecture 寻找反例并给出有实质内容的修正命题。"
+policy:
+  allow_implicit_invocation: true

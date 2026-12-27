@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 数学证明"
+  short_description: "构造严谨的数学证明，检查量词、边界、余项与等号条件"
+  default_prompt: "请使用 $rda:math-proof 证明这个定理并给出常数的依赖范围。"
+policy:
+  allow_implicit_invocation: true

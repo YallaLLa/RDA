@@ -1,65 +1,52 @@
-# Software Development Advisor · 通用软件开发顾问
+# RDA · Research & Discovery Advisor 3.0.0-alpha.6
 
-面向 Codex 的中文 Skill，适用于游戏、应用、自动化与计算工具等软件项目。SDA 从最简单的可靠方案出发，帮助你决定哪些功能值得现在做、哪些实现以后容易维护，以及如何验证用户真正能完成任务。
+数学研究、科研计算与学术写作插件。沿用 alpha.5 的八个入口。新版将独立判断写入每个入口，单独调用写作技能时也会检查结论是否超出材料。未引入额度模式。
 
-[下载 v2.2.0 安装包](https://github.com/YallaLLa/software-dev-advisor/releases/download/v2.2.0/software-dev-advisor-v2.2.0.zip) · [发布说明](https://github.com/YallaLLa/software-dev-advisor/releases/tag/v2.2.0)
+本仓库由 Software Development Advisor（SDA）更名而来。旧版单技能用户可访问 [SDA v2.2.0](https://github.com/YallaLLa/RDA/releases/tag/v2.2.0)。RDA 使用独立的插件入口，不会自动替换已安装的 SDA。
 
-## 从一个具体问题开始
+**[下载 RDA v3.0.0-alpha.6 安装包](https://github.com/YallaLLa/RDA/releases/download/v3.0.0-alpha.6/RDA-3.0.0-alpha.6.zip)** · [对照评测](evals/report.md) · [原始方案](evals/plan.md)
 
-> $software-dev-advisor 我做了一个横版游戏原型，角色跳起来总觉得飘。先帮我区分起跳、滞空和落地各自可能的问题，建议一个低成本对比实验，先别改代码。
+## 使用
 
-确定方向后，可以继续：
+把 RDA-3.0.0-alpha.6.zip 解压至固定位置，保留 .agents 与 rda 两个同级目录。首次安装时在该目录运行下列命令，然后新开会话。
 
-> 只调整下落阶段，保留起跳速度和最大高度。用同一关卡比较修改前后的滞空时间与落点，说明哪些效果还需要我亲自试玩。
+```powershell
+codex plugin marketplace add .
+codex plugin add rda@rda-local
+```
 
-如果你已经决定要做什么，也可以直接委托实现。只想评审时，说明“先给发现和依据，暂不改动”。
+已经安装旧版时，先核对 rda-local 的来源与版本，保留旧包。避免把两版注册到同一个市场。`codex plugin remove rda@rda-local` 移除插件，市场仍保留。显式调用请写完整前缀，短名称在测试环境中没有注入技能正文。
 
-## 安装与升级
+|入口|可以直接尝试的任务|
+|---|---|
+|`$rda:rda`|先判断研究设计能否回答问题，再把推导、检验和结论串起来。|
+|`$rda:research-literature`|对照原文核实引用范围和优先权。|
+|`$rda:explore-conjecture`|寻找能区分两种猜想的边界例。|
+|`$rda:math-proof`|检查证明漏洞，单独判断命题真假。|
+|`$rda:verify-mathematics`|从定义重算关键量，标注未检验范围。|
+|`$rda:scientific-computing`|复现实验，检查失败样本是否改变排序。|
+|`$rda:write-paper`|根据实际证据改写结果，保留适用条件。|
+|`$rda:review-paper`|区分致命缺陷、可修补问题和表述偏好。|
 
-**升级时请同步整个 Skill 目录。** v2.2.0 保留原有九个附录，新增故障诊断和上下文管理。只更新主文件会漏掉详细指引。
+## 判断原则
 
-1. 下载并解压安装包或源码，打开包含 [SKILL.md](./SKILL.md) 的那一层。
-2. 选择下表中的一个位置，新建名为 `software-dev-advisor` 的文件夹。已有自定义修改时先备份到技能目录之外。
-3. 把 `SKILL.md`、`agents/` 和 `references/` 一起复制进去。保留各自的相对路径。无需复制本地开发仓库的 `.git/`。
-4. 在 Codex CLI 或 IDE 扩展中输入 `/skills` 检查是否识别，再用 `$software-dev-advisor` 发起请求。
+- 先按不带立场的题面核实。结论正确就直接支持，等价偏好照办。
+- 有实质错误时指出受影响的结论、依据与最小修正，并交付能成立的部分。信息不足时给出缺失条件。
+- 用户质疑时复查。新条件可以改变答案，旧答案有错应明确更正。不能用导师意见或此前答复充当证明。
+- 新增组件前先定位现有方案的具体故障。一次性复算尽量复用脚本，确有共因错误时保留独立实现。
 
-| 使用范围 | 安装目录 |
-| --- | --- |
-| 当前项目 | 项目根目录下的 `.agents/skills/software-dev-advisor/` |
-| 当前用户 | 用户主目录下的 `.agents/skills/software-dev-advisor/` |
+同一会话加载多个技能仍是自审。重要定理可另开会话只提供定义和待证命题，先独立求解再比较。插件不会自行建立隔离环境。未发表数据按研究保密要求处理。
 
-检查安装层级时，确认 `SKILL.md` 和 `references/` 位于同一层，并且能在后者中找到 `project-management.md`。若同时装了两个同名版本，请确认使用的是预期版本。
+## 复验
 
-## 工作方式
+在源码包的 RDA 目录运行。构建及重算已保存答卷分数只依赖 Python 3.10+ 标准库。完整回归另需 SymPy 1.14.0 与 mpmath 1.3.0。
 
-- **探索方案**。结合使用场景比较已有工具、配置、组件和自行开发，说明推荐方案的代价与可能推翻它的条件。
-- **确定范围**。从一条能走通的使用流程出发，区分当前需求、必要依赖、需要提前决定的事项和未来候选。
-- **执行与复核**。只落实已确认或明确委托的选择。遇到改变成本、风险或验收结果的新事实时，重议受影响的部分。
-- **交接**。利用现有项目记录跟踪决定，区分实际测试、模拟观察和未验证项。跨会话接续依赖可读取的项目资料。
+```powershell
+python -B tools/build.py
+python -B evals/score.py
+python -B -m unittest discover -s evals -p "test_*.py"
+python -B tools/smoke.py
+python -B tools/package.py ../outputs
+```
 
-默认由一个助手综合相关专业视角。联网、工具接入、运行程序和界面预览取决于当前环境与授权。
-
-## 如何让它帮你做取舍
-
-- **简化实现**　“只需要给本地工具保存一个偏好设置。先比较直接保存与引入配置框架的代价，说明最简单的方案什么时候才会不够用。”
-- **借鉴成熟项目**　“找一个使用条件接近的开源实现，看看维护者为什么限制输入格式。区分有出处的原因和你的推测，先不要改代码。”
-- **排查偶发故障**　“自动化都通过了，但从暂停菜单回来偶尔不能输入。检查测试跳过了哪些步骤，先用最小实验区分可能原因。”
-- **接续长期项目**　“继续上次讨论。列出会影响下一步的已定事项，只问尚未解决的关键问题。”
-
-## 按需查阅的附录
-
-| 任务 | 参考文件 |
-| --- | --- |
-| 规划版本、跟踪决定 | [范围与项目管理](references/project-management.md) |
-| 综合产品、设计、工程等视角 | [专业角色](references/roles.md) |
-| 比较现成软件、插件、MCP 与自研成本 | [工具调研](references/research.md) |
-| 评估共享状态、迁移与恢复 | [架构](references/architecture.md) |
-| 比较布局、交互与原型 | [界面设计](references/ui-ux.md) |
-| 按风险选择开发规范 | [工程实践](references/engineering.md) |
-| 检查回归、数据和数值结果 | [测试](references/testing.md) |
-| 偶发故障、复发和现场证据 | [故障诊断](references/debugging.md) |
-| 长对话接续、偏好边界和决策一致性 | [上下文管理](references/context-management.md) |
-| 找出缺陷及其影响 | [代码审查](references/review.md) |
-| 验证安装、升级和交接 | [交付](references/delivery.md) |
-
-[OpenAI Skills 文档](https://developers.openai.com/codex/skills/) · [MIT 许可证](LICENSE)
+smoke.py 需要 Codex CLI，在临时目录安装并用本机回环服务核对技能注入，不评估模型回答。评测材料见 evals/plan.md 和 evals/report.md。score.py 重算存档结果，不发起新的模型调用。旧版引擎样稿保留用于回归，与本轮对照分开。

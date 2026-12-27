@@ -1,0 +1,6 @@
+interface:
+  display_name: "RDA · 学术论文写作"
+  short_description: "把可追溯的数学结论和实验写成中英文学术论文并核查排版"
+  default_prompt: "请使用 $rda:write-paper 把这些研究材料写成可直接使用的论文段落。"
+policy:
+  allow_implicit_invocation: true
